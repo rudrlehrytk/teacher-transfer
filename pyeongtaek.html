@@ -324,8 +324,8 @@ input[type="email"] { font: inherit; color: var(--ink); background: var(--bg); b
             <div class="ctl"><input type="number" min="0" max="60" id="bokSik" value="0"><span class="unit">개월</span></div></div>
           <div class="row"><label for="sunhoe">순회담당(특수·전문상담)<span class="hint">학교 소속, 30%, 1년마다 계산(1년 3월, 2년 6월). 개월로 넣어요</span></label>
             <div class="ctl"><input type="number" min="0" max="60" id="sunhoe" value="0"><span class="unit">개월</span></div></div>
-          <div class="row"><label for="tonghap">통합학급 교사<span class="hint">통합학급을 맡은 <b>햇수(년)</b>를 넣으세요. 1년당 3개월로 환산해요(1년 → 3개월, 2년 → 6개월).</span></label>
-            <div class="ctl"><input type="number" min="0" max="5" step="1" id="tonghap" value="0"><span class="unit">년</span></div></div>
+          <div class="row"><label for="tonghap">통합학급 교사<span class="hint">통합학급을 맡은 <b>햇수(년)</b>를 넣으세요. 1년당 3개월로 환산해요(1년 → 3개월, 2년 → 6개월). <b>6개월은 0.5</b>로 넣으면 1개월(6개월 × 30%)이 더해져요(1.5년 → 4개월).</span></label>
+            <div class="ctl"><input type="number" min="0" max="5" step="0.5" id="tonghap" value="0"><span class="unit">년</span></div></div>
           <div class="row"><label for="weeMonths">특수교육순회교사·Wee센터<span class="hint">본청·교육지원청·직속기관 소속, 현임기관 근무 100%</span></label>
             <div class="ctl"><input type="number" min="0" max="60" id="weeMonths" value="0"><span class="unit">개월</span></div></div>
           <div class="row"><label for="hyeoksin">혁신학교<span class="hint">2021.3.1. 이후 지정(재지정)교는 제외</span></label>
@@ -790,7 +790,7 @@ function gather() {
     bujangFull: num('bujangFull'), bujangHalf: num('bujangHalf'),
     grade6Full: num('grade6Full'), grade6Half: num('grade6Half'),
     big43Full: num('big43Full'), big43Half: num('big43Half'),
-    bokSik: num('bokSik'), sunhoe: num('sunhoe'), tonghap: Math.floor(num('tonghap')) * 12, weeMonths: num('weeMonths'),
+    bokSik: num('bokSik'), sunhoe: num('sunhoe'), tonghap: Math.round(num('tonghap') * 2) * 6, weeMonths: num('weeMonths'),
     hyeoksin: $('hyeoksin').value, hyeoksinMonths: num('hyeoksinMonths'),
     silseup: num('silseup'), damunhwa: num('damunhwa'), neulbomMonths: num('neulbomMonths'),
     couple: $('couple').checked, spouseRegion: $('spouseRegion').value,
