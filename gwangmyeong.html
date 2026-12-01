@@ -578,6 +578,11 @@ function calc(input) {
     out.actualMD = md;
     out.warnings.push('2026.2.28.까지 특구역에서 5년 이상 근무(특만기 해당)해서 2026.3.1. 이전 현임교 근무년수와 가산은 인정되지 않아요. 업무·표창 가산도 2026.3.1. 이후 것만 넣으세요.');
   }
+  if (input.wasTuk && parseDate(input.gapStart) && !out.tukReset) {
+    const gs = parseDate(input.gapStart);
+    const tukMD = cmp(gs, TUK_DATE) < 0 ? diffMD(gs, TUK_DATE) : { months: 0, days: 0 };
+    out.warnings.push(`특구역 근무가 2026.2.28.까지 ${fmtYM(tukMD.months)}${tukMD.days ? ` ${tukMD.days}일` : ''}이라 5년이 안 돼요(특만기 아님). 그래서 2026.3.1. 이전 근무와 가산도 모두 인정돼요. 전임교도 이 지원청 특구역이었다면 '갑구역 근무 시작일'에 처음 특구역 학교에 온 날을 넣으세요.`);
+  }
   if (input.wasTuk && !parseDate(input.gapStart)) out.warnings.push('특구역(갑구역) 근무 시작일을 넣어야 2026.2.28.까지 특구역 5년 이상(특만기)인지 판단할 수 있어요.');
   const rawMonths = roundMonths(md2);
   const base = Math.min(rawMonths, 60); // 5년 상한
